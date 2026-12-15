@@ -11,7 +11,10 @@
 \maketitle
 \tableofcontents
 \input{cover}
-\input{essay}
-\clearpage
+\begingroup
+  \setlength{\parskip}{2pt plus .5pt minus .5pt}
+  \input{essay}
+  \clearpage
+\endgroup
 \printbibliography[heading=bibintoc,title={References}]
 \end{document}
