@@ -1,5 +1,5 @@
-% !TeX program = lualatex
-\documentclass[11pt,twoside]{article}
+% !TeX program = pdflatex
+\documentclass[10pt,letterpaper]{article}
 \usepackage{spectacle}
 \addbibresource{references.bib}
 
@@ -8,9 +8,11 @@
 \date{}
 
 \begin{document}
+\maketitle
 \input{cover}
+\tableofcontents
+\par\addvspace{2.4\baselineskip}
 \input{essay}
-
 \clearpage
 \printbibliography[heading=bibintoc,title={References}]
 \end{document}

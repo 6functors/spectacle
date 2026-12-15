@@ -1,2 +1,2 @@
-$pdf_mode = 4;  # LuaLaTeX
+$pdf_mode = 1;  # pdfLaTeX
 @default_files = ('main.tex');
