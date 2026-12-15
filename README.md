@@ -14,8 +14,8 @@ This creates **spectacle.pdf**. Alternatively, open **main.tex** in an editor
 and build with pdfLaTeX and Biber. The default job name then gives **main.pdf**.
 The design uses the standard 10 pt article class, Computer Modern, and US
 Letter paper. The project was tested with TeX Live 2024. Its layout follows
-[Bhargav Bhatt’s lecture notes](https://arxiv.org/pdf/2611.13877), with a
-short epigraph in place of an abstract.
+[Bhargav Bhatt’s lecture notes](https://arxiv.org/pdf/2611.13877), with the
+epigraph set between the table of contents and the opening paragraph.
 
 ## Editing
 

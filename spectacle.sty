@@ -51,6 +51,16 @@
 \captionsetup{font=small,labelfont=bf,skip=5pt}
 \setlength{\intextsep}{8pt plus 1pt minus 1pt}
 
+% The opening epigraph sits between the contents and the first paragraph.
+\newcommand{\epigraph}[2]{%
+  \par\addvspace{2.4\baselineskip}%
+  \noindent\hfill\begin{minipage}{.62\linewidth}
+    \raggedright\itshape #1\par
+    \smallskip
+    {\raggedleft\normalfont\small --- #2\par}%
+  \end{minipage}\par\nobreak\addvspace{1.6\baselineskip}%
+}
+
 % Keep a short extract and its attribution on the same page.
 \newenvironment{extract}{%
   \setlength{\topsep}{6pt plus 1pt minus 1pt}\begin{quote}\small\interlinepenalty=10000\ignorespaces
