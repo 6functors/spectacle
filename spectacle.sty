@@ -1,0 +1,100 @@
+\ProvidesPackage{spectacle}[2026/12/14 Essay typography]
+\RequirePackage[paperwidth=176mm,paperheight=246mm,inner=25mm,outer=25mm,
+  top=25mm,bottom=23mm,headheight=15pt,headsep=8mm]{geometry}
+\RequirePackage{fontspec}
+\setmainfont{EBGaramond}[Extension=.otf,UprightFont=*-Regular,
+  ItalicFont=*-Italic,BoldFont=*-SemiBold,BoldItalicFont=*-SemiBoldItalic,
+  Numbers=OldStyle]
+\setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,
+  ItalicFont=*-RegularIt,BoldFont=*-Semibold,BoldItalicFont=*-SemiboldIt]
+\RequirePackage[final]{microtype}
+\RequirePackage{tikz,graphicx,fancyhdr,titlesec,needspace,lettrine,ragged2e}
+\definecolor{Ink}{HTML}{202222}
+\definecolor{Russet}{HTML}{A23822}
+\definecolor{Muted}{HTML}{565855}
+\definecolor{Paper}{HTML}{FAF7EF}
+\AtBeginDocument{\color{Ink}}
+\RequirePackage[backend=biber,style=numeric,sorting=none,giveninits=false,
+  maxbibnames=8,doi=false,url=true,isbn=false,date=long,urldate=long]{biblatex}
+\RequirePackage[unicode,colorlinks,linkcolor=Russet,urlcolor=Russet,
+  citecolor=Russet,pdfusetitle,bookmarksopen=true]{hyperref}
+\RequirePackage{bookmark}
+\urlstyle{same}
+
+% Running heads. The opening and the plate carry no header.
+\newcommand{\running}[1]{{\sffamily\fontsize{8.1}{10}\selectfont
+  \addfontfeatures{LetterSpace=11}\color{Muted}\MakeUppercase{#1}}}
+\newcommand{\folio}{{\sffamily\bfseries\color{Russet}\fontsize{10}{11}\selectfont\thepage}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[LE,RO]{\folio}
+\fancyhead[RE]{\running{Mathematics as Spectacle}}
+\fancyhead[LO]{\running{\leftmark}}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancypagestyle{quiet}{\fancyhf{}\fancyfoot[C]{\folio}}
+\renewcommand{\thesection}{\Roman{section}}
+\titleformat{\section}[hang]{\raggedright\fontsize{22}{24}\selectfont}
+  {\color{Russet}\fontsize{16}{20}\selectfont\thesection}{.68em}{}
+\titlespacing*{\section}{0pt}{21pt plus 3pt minus 4pt}{10pt}
+\renewcommand{\LettrineFontHook}{\color{Russet}}
+\renewcommand{\LettrineTextFont}{\scshape}
+\setlength{\parindent}{1.35em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\brokenpenalty=3000
+\raggedbottom
+\frenchspacing
+\AtBeginDocument{\fontsize{11.7}{15.38}\selectfont}
+
+% Voices in the essay
+\newenvironment{extract}{%
+  \par\addvspace{8pt}\noindent\hspace*{5mm}%
+  \begin{minipage}{\dimexpr\linewidth-10mm\relax}
+  \fontsize{10.9}{13.7}\selectfont
+  \leavevmode\llap{\raisebox{-.32em}[0pt][0pt]{\fontsize{23}{23}\selectfont\color{Russet}“}\hspace{.24em}}\ignorespaces
+}{\end{minipage}\par\addvspace{9pt}\@afterindentfalse\@afterheading}
+\newcommand{\source}[1]{\par\vspace{3pt}\raggedleft
+  \fontsize{9.3}{11.3}\selectfont\color{Muted}— #1\par}
+\newcommand{\proposal}[1]{\par\addvspace{13pt}\Needspace{4\baselineskip}%
+  \noindent{\color{Russet}\bfseries #1}}
+\newenvironment{coda}{%
+  \par\Needspace{60mm}%
+  \vspace*{6mm plus 1fill}\begin{center}%
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \i in {-8,...,8}
+      \draw[Ink,line width=.26pt] (-23,0)
+        .. controls (-9,\i) and (9,\i) .. (23,0);
+    \fill[white] (0,0) circle (5.9);
+    \draw[Russet,line width=.5pt] (0,0) circle (5.6);
+    \fill[Russet] (0,0) circle (2.65);
+  \end{tikzpicture}\par\vspace{9mm}
+  \fontsize{12.5}{16}\selectfont\ignorespaces
+}{\end{center}\vspace*{6mm plus 1fill}}
+\newcommand{\farewell}[3]{\par\vspace{6mm}
+  {\fontsize{19}{24}\selectfont\itshape #1\\#2\\#3\par}}
+\newcommand{\plate}[2]{%
+  \includegraphics[width=110mm,height=76mm,keepaspectratio]{figures/#1.jpg}\par
+  \vspace{4pt}\begin{minipage}{110mm}
+  \sffamily\fontsize{9}{11.2}\selectfont\RaggedRight\color{Muted}#2
+  \end{minipage}}
+
+% Each number leads to its entry. Each title leads to the source.
+\AtEveryCite{\fontsize{9.5}{11}\selectfont\color{Russet}\hyphenpenalty=10000\relpenalty=10000\binoppenalty=10000\addfontfeatures{Numbers=Lining}}
+\DeclareDelimFormat{postnotedelim}{\addcomma\addnbspace}
+\DeclareFieldFormat{postnote}{#1}
+\newcommand{\linkedtitle}[1]{%
+  \iffieldundef{doi}
+    {\iffieldundef{url}{#1}{\href{\thefield{url}}{#1}}}
+    {\href{https://doi.org/\thefield{doi}}{#1}}}
+\DeclareFieldFormat{title}{\linkedtitle{\mkbibemph{#1}}}
+\DeclareFieldFormat[article,incollection,inreference,misc,online]{title}{\linkedtitle{#1}}
+\DeclareFieldFormat{labelnumberwidth}{\textcolor{Russet}{\sffamily\bfseries #1}}
+\renewbibmacro*{url+urldate}{\iffieldundef{urlyear}{}{\printurldate}}
+\renewcommand{\bibfont}{\fontsize{10.8}{13.5}\selectfont\raggedright}
+\setlength{\bibitemsep}{7.5pt plus 1pt minus 1pt}
+\setlength{\biblabelsep}{10pt}
+\AtBeginBibliography{\markboth{References}{}\interlinepenalty=10000}

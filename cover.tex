@@ -1,0 +1,37 @@
+\thispagestyle{empty}
+\pdfbookmark[1]{Mathematics as Spectacle}{title}
+\pagecolor{Paper}
+\begin{center}
+  \vspace*{1mm}
+  {\fontsize{45}{46}\selectfont Mathematics\\[-.05em]
+   {\itshape\color{Russet}as Spectacle}\par}
+  \vspace{9mm}
+  {\sffamily\fontsize{10}{12}\selectfont\addfontfeatures{LetterSpace=18}%
+   YUN-HAI HSIANG\par}
+  \vfill
+  % A family of curves passing through two fixed points.
+  \begin{tikzpicture}[x=1mm,y=1mm]
+    \foreach \i in {-18,...,18}{
+      \draw[Ink,line width=.28pt] (-61,0)
+        .. controls (-23,{2.42*\i}) and (23,{2.42*\i}) .. (61,0);
+    }
+    \fill[Paper] (0,0) circle (26);
+    \draw[Ink,line width=.55pt] (0,0) circle (26);
+    \foreach \i in {0,...,23}{
+      \draw[Russet,line width=.33pt,rotate=\i*7.5] (0,0) ellipse (25 and 10);
+    }
+    \fill[Ink] (0,0) circle (9);
+    \fill[Paper] (-3,3) circle (1.8);
+  \end{tikzpicture}
+  \vfill
+  \begin{minipage}{.82\linewidth}
+  \centering\fontsize{13.5}{17.1}\selectfont\itshape
+  That which withers in the age of mechanical reproduction is the aura of the work of art. This is a symptomatic process whose significance points beyond the realm of art.\par
+  \vspace{5mm}
+  {\normalfont\sffamily\fontsize{8.5}{10}\selectfont\color{Russet}\addfontfeatures{LetterSpace=15}WALTER BENJAMIN\par}
+  \end{minipage}
+  \vspace*{3mm}
+\end{center}
+\clearpage
+\nopagecolor
+\thispagestyle{quiet}
