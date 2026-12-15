@@ -10,6 +10,4 @@
 *.run.xml
 *.synctex.gz
 *.toc
-/main.pdf
-/spectacle.pdf
 /build/
